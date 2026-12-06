@@ -1,6 +1,8 @@
 """FastAPI routes for the team builder, player pool and match reports."""
 
 import logging
+from .points import team_match_points, team_season_points
+from .tally import player_roles
 from collections import Counter
 from pathlib import Path
 from typing import Annotated
@@ -41,7 +43,7 @@ def create_app(registry: Path = DATA / "teams.json") -> FastAPI:
     starter = example.to_dict()
     app = FastAPI(
         title="The Dugout API",
-        version="2.1",
+        version="3.0",
         docs_url=None,
         redoc_url=None,
         description="Build a PSL fantasy XI, register your team and explore match scores. "
@@ -194,6 +196,27 @@ def create_app(registry: Path = DATA / "teams.json") -> FastAPI:
     )
     def matches():
         return [scorecard(read_match(path)) for path in match_paths()]
+
+    roles = player_roles(pool)
+
+    def season():
+        return [read_match(path) for path in match_paths()]
+
+    def registered(team_id):
+        for record in read_registered(registry):
+            if record.team_id == team_id:
+                return team_from_row(record.model_dump(), pool)
+        raise HTTPException(404, "Team not found")
+
+    @app.get("/teams/{team_id}/points", tags=["Season"], summary="Season points for a registered team")
+    def points(team_id: int):
+        team = registered(team_id)
+        games = season()
+        result = team_season_points(team, games, roles)
+        latest = team_match_points(team, games[-1], roles)["players"] if games else []
+        return dict(team_id=team_id, team_name=team.team_name, owner=team.owner,
+                    matches_played=len(games), total_points=result["total"],
+                    per_match=result["per_match"], players=latest)
 
     return app
 

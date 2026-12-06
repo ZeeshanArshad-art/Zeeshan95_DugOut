@@ -14,9 +14,6 @@ data/.teams-*.tmp
 .idea/
 .ruff_cache/
 
-.venv/
 .venv312/
 dugout_env/
-data/teams.json
-__pycache__/
-*.pyc
+.venv*/

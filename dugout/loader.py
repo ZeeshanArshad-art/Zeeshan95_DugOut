@@ -85,3 +85,8 @@ def save_teams_json(filename, teams):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps([team.to_dict() for team in teams], indent=2),
                     encoding="utf-8")
+
+
+def load_teams(path, players):
+    """Resolve a CSV or JSON collection against the existing player pool."""
+    return [team_from_row(row, players) for row in read_team_rows(path)]

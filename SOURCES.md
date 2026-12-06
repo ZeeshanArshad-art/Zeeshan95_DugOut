@@ -5,3 +5,7 @@
 - The additional [six Week 1 sample teams](https://github.com/waqar-ali-codes/waqar_dugout/blob/2703f09594ed5a8effec8a363e20d6795fa0837f/data/sample_teams.csv) were sourced from the course copy cited in the uploaded README. Its player CSV and rejection CSV matched the reference files byte for byte. The rejection JSON contained the same records.
 - The four PSL match records originate from [Cricsheet](https://cricsheet.org/downloads/), used under the [Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/). A [license copy](data/matches/LICENSE.txt) is included. The report computes its own team totals and batting rankings. The 142-player list is a course fixture, not a live roster.
 - Local API documentation uses [Swagger UI 5.31.0](https://github.com/swagger-api/swagger-ui/tree/v5.31.0/dist) from SmartBear Software. The JavaScript bundle and stylesheet are distributed with their [Apache 2.0 license](dugout/static/swagger/LICENSE) and [notice](dugout/static/swagger/NOTICE).
+
+## Week 3
+
+The supplied Week 3 Reference Solution archive provided tally.py, score.py, check_points.py, check_report.py, the extra match records and the historical and validation data. The 12 JSON matches and the historical delivery CSV represent separate periods. ChatGPT assisted with implementing the points engine, report, season analysis and API after consulting the supplied reference. The generated report and live API response were checked against the course results.

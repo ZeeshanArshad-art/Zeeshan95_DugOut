@@ -1,3 +1,4 @@
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
 """Display the original Week 1 selection using the shared player pool."""
 
 from dugout.loader import DATA, load_players, load_team

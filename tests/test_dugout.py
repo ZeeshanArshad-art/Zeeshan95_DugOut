@@ -78,11 +78,11 @@ class LeagueTests(unittest.TestCase):
 
 
 class ScoreTests(unittest.TestCase):
-    def test_all_four_scorecards(self):
+    def test_all_twelve_scorecards(self):
         cards = [scorecard(read_match(path)) for path in match_paths()]
         self.assertEqual(
             [[s["runs"] for s in m["innings"]] for m in cards],
-            [[199, 130], [181, 167], [214, 218], [171, 175]],
+            [[199, 130], [181, 167], [214, 218], [171, 175], [174, 134], [128, 131], [225, 227], [183, 189], [197, 199], [185, 165], [156, 157], [166, 167]],
         )
         self.assertEqual(
             cards[0]["top_scorers"][0], {"name": "Fakhar Zaman", "runs": 53}
@@ -223,7 +223,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(
             content["application/json"]["examples"]["zeus"]["value"], self.body
         )
-        self.assertEqual(len((await self.client.get("/matches")).json()), 4)
+        self.assertEqual(len((await self.client.get("/matches")).json()), 12)
 
     async def test_reference_responses(self):
         self.assertEqual((await self.client.get("/")).json(),
