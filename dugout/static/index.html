@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Dugout · Fantasy cricket</title>
+    <link rel="icon" href="/static/mark.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="logo">
+          <img width="36" height="36" src="/static/mark.svg" alt="" />The Dugout
+        </div>
+        <nav aria-label="Main">
+          <button data-page="builder" class="active">Team builder</button>
+          <button data-page="saved">Saved teams</button
+          ><button data-page="matches">Matches</button>
+        </nav>
+        <a href="/docs" target="_blank" rel="noopener">API docs ↗</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="alert" role="alert" hidden></p>
+      <section id="builder">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">
+              Pakistan Super League &nbsp; / &nbsp; 2026
+            </div>
+            <h1>Build your XI</h1>
+          </div>
+          <div class="actions">
+            <button id="reset">Load Zeus XI</button
+            ><button id="clear">Clear picks</button>
+          </div>
+        </div>
+        <div class="grid">
+          <section class="panel pool">
+            <div class="panel-top">
+              <h2>Player pool</h2>
+              <span id="count" class="chip"></span>
+            </div>
+            <div class="tools">
+              <input
+                id="search"
+                type="search"
+                aria-label="Search players"
+                placeholder="Search name or ID"
+              />
+              <select id="club" aria-label="Franchise">
+                <option value="">All franchises</option>
+              </select>
+            </div>
+            <div id="roles" class="filters" aria-label="Filter by role"></div>
+            <div class="row labels">
+              <span>Player / franchise</span><span>Role</span>
+              <button id="sort">Credits ↕</button><span></span>
+            </div>
+            <div id="roster" tabindex="0" aria-label="Available players"></div>
+          </section>
+          <section class="panel selection">
+            <form id="team">
+              <div class="identity">
+                <label
+                  >Team name<input id="teamName" maxlength="40" required
+                /></label>
+                <label>Owner<input id="owner" maxlength="40" required /></label>
+              </div>
+              <div class="board">
+                <div class="stats">
+                  <span>Selected <b id="selected"></b></span
+                  ><span>Spent <b id="spent"></b></span>
+                  <span>Credits left <b id="left"></b></span>
+                </div>
+                <div id="field">
+                  <div class="pitch"></div>
+                  <div id="squad"></div>
+                </div>
+              </div>
+              <div class="identity leaders">
+                <label>Captain<select id="captain" required></select></label>
+                <label>Vice-captain<select id="vice" required></select></label>
+              </div>
+              <div class="bottom">
+                <div id="valid" aria-live="polite"></div>
+                <button type="submit" id="register" disabled>
+                  Register team →
+                </button>
+              </div>
+              <div id="notice" role="status" hidden></div>
+            </form>
+          </section>
+        </div>
+        <details>
+          <summary>How to pick a legal team</summary>
+          <p id="rules"></p>
+          <p>
+            Remove a player by selecting their shirt on the field, or use the
+            minus button in the pool. Add a replacement with the plus button.
+            Each registration creates a new saved team.
+          </p>
+        </details>
+      </section>
+      <section id="saved" hidden>
+        <div class="heading">
+          <div>
+            <div class="eyebrow">Local registry</div>
+            <h1>Saved teams</h1>
+          </div>
+        </div>
+        <div class="cards" id="records"></div>
+      </section>
+      <section id="matches" hidden>
+        <div class="heading">
+          <div>
+            <div class="eyebrow">PSL 2026 &nbsp; / &nbsp; Cricsheet</div>
+            <h1>Match centre</h1>
+          </div>
+        </div>
+        <div class="cards" id="scores"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      The Dugout &nbsp; / &nbsp; Fantasy cricket &nbsp; · &nbsp; Advanced Python
+      for AI
+    </footer>
+  </body>
+</html>

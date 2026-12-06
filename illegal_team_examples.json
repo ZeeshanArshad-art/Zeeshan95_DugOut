@@ -1,0 +1,40 @@
+[
+  {
+    "captain": "P029",
+    "owner": "Zeeshan Arshad",
+    "player_ids": [
+      "P122",
+      "P089",
+      "P056",
+      "P075",
+      "P076",
+      "P029",
+      "P065",
+      "P068",
+      "P066",
+      "P114",
+      "P140"
+    ],
+    "team_name": "Zeus Double Duty",
+    "vice_captain": "P029"
+  },
+  {
+    "captain": "P029",
+    "owner": "Zeeshan Arshad",
+    "player_ids": [
+      "P122",
+      "P089",
+      "P056",
+      "P075",
+      "P003",
+      "P029",
+      "P065",
+      "P068",
+      "P066",
+      "P114",
+      "P140"
+    ],
+    "team_name": "Zeus One Transfer",
+    "vice_captain": "P065"
+  }
+]

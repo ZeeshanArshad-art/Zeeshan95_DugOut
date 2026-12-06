@@ -1,12 +1,12 @@
 from pathlib import Path
 
-from loader import load_player, load_team
-from rules import MAX_FROM_ONE_FRANCHISE
+from dugout.loader import load_players, load_team
+from dugout.rules import MAX_FROM_ONE_FRANCHISE
 
 
 def main():
     data_dir = Path(__file__).resolve().parent / "data"
-    players = load_player(data_dir / "players.csv")
+    players = load_players(data_dir / "players.csv")
     team = load_team(data_dir / "my_team.csv", players)
     if team is None:
         print("No team found in my_team.csv.")

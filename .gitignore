@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 __pycache__/
 *.pyc
 .venv/
@@ -6,7 +5,18 @@ venv/
 .vscode/
 .DS_Store
 Thumbs.db
-=======
-__pycache__\
+data/teams.json
+data/.teams-*.tmp
+.pytest_cache/
+.coverage
+*.log
+.env
+.idea/
+.ruff_cache/
+
+.venv/
+.venv312/
+dugout_env/
+data/teams.json
+__pycache__/
 *.pyc
->>>>>>> 6eaeee86539a6cbdb9ac749734f5b724db92eea1
