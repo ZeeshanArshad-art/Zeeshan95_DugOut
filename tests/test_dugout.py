@@ -130,13 +130,13 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(list(clubs), sorted(clubs))
         self.assertEqual(sum(clubs.values()), 142)
         self.assertEqual(clubs["Lahore Qalandars"], 18)
-        self.assertEqual(len((await self.client.get("/players?role=BOWL")).json()), 58)
+        self.assertEqual(len((await self.client.get("/players?role=BOWL")).json()["players"]), 58)
         rows = (
             await self.client.get("/players?role=bowl&franchise=lahore+qalandars")
-        ).json()
+        ).json()["players"]
         self.assertEqual(len(rows), 5)
         self.assertIn("P066", [p["player_id"] for p in rows])
-        self.assertEqual((await self.client.get("/players?q=zzzzzzz")).json(), [])
+        self.assertEqual((await self.client.get("/players?q=zzzzzzz")).json()["players"], [])
 
     async def test_register_and_restart(self):
         response = await self.client.post("/teams", json=self.body)
@@ -147,7 +147,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(
                 (await fresh.get(f"/teams/{saved['team_id']}")).json(), saved
             )
-            self.assertEqual((await fresh.get("/teams")).json(), [saved])
+            self.assertEqual((await fresh.get("/teams")).json()["teams"], [{k: saved[k] for k in ("team_id", "team_name", "owner", "credits_used")}])
 
     async def test_two_documented_failures_never_write(self):
         for case in read_team_rows(DATA / "my_bad_teams.json"):
@@ -232,7 +232,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(saved["captain"], "Shadab Khan")
         self.assertEqual(saved["vice_captain"], "Sikandar Raza")
         self.assertEqual(set(saved), {"team_id", "owner", "team_name", "captain",
-                         "vice_captain", "credits_used", "credits_left", "count_by_role"})
+                         "vice_captain", "credits_used", "credits_left", "count_by_role", "players"})
 
     async def test_simple_json_compatibility(self):
         from dugout.loader import save_teams_json, load_teams_json
@@ -270,7 +270,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
             reply = await self.client.post("/teams", json=row)
             self.assertEqual(reply.status_code, status, reply.text)
             self.assertIn(reason, reply.text)
-        self.assertEqual(len((await self.client.get("/teams")).json()), 3)
+        self.assertEqual(len((await self.client.get("/teams")).json()["teams"]), 3)
         self.assertEqual((await self.client.get("/health")).json()["players"], 142)
 
     async def test_every_filter_against_csv(self):
@@ -280,8 +280,8 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
             counts = Counter(getattr(player, key) for player in roster)
             for value, count in counts.items():
                 response = await self.client.get("/players", params={key: value})
-                self.assertEqual(len(response.json()), count)
-                self.assertTrue(all(p[key] == value for p in response.json()))
+                self.assertEqual(len(response.json()["players"]), count)
+                self.assertTrue(all(p[key] == value for p in response.json()["players"]))
 
     async def test_error_hierarchy(self):
         from dugout.errors import DugoutError

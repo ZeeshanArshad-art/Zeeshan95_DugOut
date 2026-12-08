@@ -16,6 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt
-      - run: python -m unittest discover -v
+      - run: pytest -q tests
+      - run: python check_tests.py
       - run: python main.py
       - run: python match_report.py

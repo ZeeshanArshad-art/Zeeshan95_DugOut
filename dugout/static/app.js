@@ -298,7 +298,7 @@ async function showPage(page) {
 async function init() {
   [state.config, state.pool] = await Promise.all([
     api("/builder-config"),
-    api("/players"),
+    api("/players").then((response) => response.players),
   ]);
   state.byId = new Map(state.pool.map((p) => [p.player_id, p]));
   for (const club of [...new Set(state.pool.map((p) => p.franchise))].sort())

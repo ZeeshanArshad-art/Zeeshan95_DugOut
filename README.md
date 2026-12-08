@@ -1,6 +1,6 @@
-# The Dugout | Points Engine and Season Report
+# The Dugout | Zeus Strikers
 
-Zeeshan Arshad · Advanced Python for AI · Week 3 · Deliverable 3
+Zeeshan Arshad · Advanced Python for AI · Weeks 3 and 4
 
 Register a PSL fantasy XI, replay 12 matches and compare players using a separate season of historical deliveries. The default Zeus Strikers XI costs 99 credits and scores **1,988 points**.
 
@@ -9,7 +9,7 @@ Register a PSL fantasy XI, replay 12 matches and compare players using a separat
 Use Git, 64-bit Python 3.12 and an internet connection for installation. Run each command from the repository root after cloning. If you already extracted the source ZIP, open its folder and start at the virtual environment step.
 
 ```sh
-git clone https://github.com/ZeeshanArshad-art/Zeeshan95_DugOut.git Dugout
+git clone --branch v1.0 https://github.com/ZeeshanArshad-art/Zeeshan95_DugOut.git Dugout
 cd Dugout
 ```
 
@@ -49,7 +49,7 @@ Leave it running and open [Swagger](http://127.0.0.1:8000/docs) or the [team bui
 | POST /teams | Use the prefilled Zeus example. Copy the returned team_id from the 201 response. |
 | GET /teams/{team_id}/points | Enter that ID. Zeus returns 1988.0, twelve totals and the latest player breakdown. An unknown ID returns 404. |
 | GET /season/report | 127 historical player records |
-
+| GET /twist | A suggested XI ready for registration |
 
 The first successful registration creates data/teams.json locally. Use one worker. [Two illegal team examples](my_bad_teams.md) show exact rejection responses. [Swagger screenshot](Week3_Points.png) shows the points call.
 
@@ -80,6 +80,25 @@ Expected results include 42 right, all report columns matching to one decimal an
 | Highest strike rate with 200+ balls | Hassan Nawaz, 163.52 |
 | Most wickets | Shaheen Shah Afridi, 19 |
 
-## Sources and verification
+## 5. Auto-pick twist
 
-See [SOURCES.md](SOURCES.md) for the supplied course files. The 42 scoring checks and report checker are included unchanged. The six season answers were compared with the supplied reference program. The changes were prepared after the original deadline.
+Register Zeus Strikers and use the returned ID in GET /teams/{team_id}/suggest. The result shows 1,988 points for Zeus and 3,032 for the best legal selection, a difference of 1,044. An unknown ID returns 404. See [the live response](Zeus_Suggestion.png).
+
+The optimiser uses one yes/no decision for each player and each leadership role. It selects 11 players within 100 credits, enforces the franchise and role limits, and selects two distinct leaders from the XI. It maximises the 12-match score with the captain and vice-captain bonuses included. The result measures hindsight, not a forecast. P106 captains the suggested XI and P046 is vice-captain. GET /twist returns a request body for POST /teams. Use GET /players and GET /teams with their count and players or teams fields.
+
+## 6. Tests and independent review
+
+```sh
+pytest -q tests
+python check_tests.py
+```
+
+Expect 53 passing tests, including 29 top-level tests and six Auto-pick tests. The checker counts top-level tests only. Stop the server before running it. It temporarily changes the fifty bonus, duck penalty, franchise limit and captain multiplier one at a time, then restores the source. All four should be caught. A test-client deprecation warning may appear.
+
+A classmate should clone v1.0, follow this README alone and open a [signed stranger-test issue](https://github.com/ZeeshanArshad-art/Zeeshan95_DugOut/issues/new?template=stranger-test.md) using their own account. Include actual results and unclear steps.
+
+## 7. Demo, sources and remaining work
+
+[Demo and class message](DEMO.md) · [AI use](AI_NOTES.md) · [Data sources](SOURCES.md)
+
+Known gaps: the original fixture file, named test skeleton and README template were unavailable. This project uses equivalent local files and a runner reconstructed from the PDF. Classmate sign-off and demo attendance remain unverified.

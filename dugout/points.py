@@ -39,7 +39,10 @@ def batting_points(card, role):
     runs = total_runs(bat)
     boundaries = count_boundaries(bat, 4) + 2 * count_boundaries(bat, 6)
     duck = is_duck(bat, card["legal_ball"], card["dismissed"], role)
-    return runs + boundaries + highest_bonus(runs, RUNS_BONUS) - 2 * duck
+    points = runs + boundaries + highest_bonus(runs, RUNS_BONUS)
+    if duck:
+        points -= 2
+    return points
 
 
 def overs_bowled(bowl_legal):
